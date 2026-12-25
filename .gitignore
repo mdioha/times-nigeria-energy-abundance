@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Solved cases written by run_cases.bat
+results/*/
+results/summary.txt

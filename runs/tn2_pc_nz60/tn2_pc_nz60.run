@@ -1,0 +1,44 @@
+$TITLE TIMES-Nigeria -- tn2_pc_nz60
+* Written by make_runs.py from the Veda-format workbooks (converted with xl2times).
+
+OPTION RESLIM=50000, ITERLIM=999999, LIMROW=0, LIMCOL=0, SOLPRINT=OFF;
+option LP=cplex;
+$OFFLISTING
+
+$SET VALIDATE 'NO'
+$SET REDUCE   'YES'
+$   SET VDA YES
+$   SET DEBUG                          'NO'
+$   SET DUMPSOL                        'NO'
+$   SET SOLVE_NOW                      'YES'
+$   SET MODEL_NAME                     'TIMES'
+$   IF DECLARED REG      $SET STARTRUN 'RESTART'
+$   IF NOT DECLARED REG  $SET STARTRUN 'SCRATCH'
+$SET XTQA YES
+$SET VAR_UC YES
+$ SET OBJ AUTO
+$ SET MID_YEAR YES
+$ SET OBLONG YES
+$SET DAMAGE NO
+$ SET STAGES NO
+$SET SOLVEDA 'YES'
+$SET VARCOST LIN
+$ SET DSCAUTO YES
+$SET DATAGDX YES
+$SET RETIRE YES
+
+$   ONMULTI
+
+$BATINCLUDE tn2_pc_nz60_ts.dd
+
+$SET BOTIME 1960
+$   BATINCLUDE initsys.mod
+$   BATINCLUDE initmty.mod
+
+$BATINCLUDE tn2_pc_nz60_data.dd
+$BATINCLUDE tn2_pc_nz60_milestonyr.dd
+
+$SET RUN_NAME 'tn2_pc_nz60'
+$ SET VEDAVDD 'YES'
+
+$ BATINCLUDE maindrv.mod mod
